@@ -1,339 +1,1371 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VORT Studio | Atendimento</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VØRT Studio — Design que move IDEIAS</title>
 
-    <!-- Tags para redes sociais e WhatsApp -->
-    <meta property="og:title" content="VORT Studio | Atendimento">
-    <meta property="og:description" content="Design que move ideias. Solicite seu projeto de forma simples e organizada.">
-    <meta property="og:image" content="https://seudominio.com/assets/share-preview.png">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Science+Gothic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="style.css">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Geist (400, 600, 700, 900) + Caligrafias Fluidas para 'Studio' e 'move' -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Geist:wght@400;600;700;900&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <!-- Three.js para o Plasma / Esfera 3D Fluida -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'system-ui', 'sans-serif'],
+            studio: ['"Alex Brush"', '"Pinyon Script"', 'cursive'],
+            move: ['"Great Vibes"', '"Pinyon Script"', 'cursive'],
+          },
+          colors: {
+            vortVoid: '#020204',
+            vortIce: '#dce4ff',
+            vortViolet: '#7c5dfa',
+            vortBlue: '#4f8ef7',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #020204;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: #f4f7ff;
+      font-family: 'Geist', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Scrollbar refinada */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020204;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(124, 93, 250, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 142, 247, 0.75);
+    }
+
+    /* Pílulas de Vidro Especular */
+    .glass-pill {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
+        0 8px 24px -6px rgba(0, 0, 0, 0.65);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-pill:hover, .glass-pill.active {
+      background: linear-gradient(180deg, rgba(130, 165, 255, 0.2) 0%, rgba(124, 93, 250, 0.09) 100%);
+      border-color: rgba(180, 205, 255, 0.45);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+        0 10px 30px -5px rgba(79, 142, 247, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Cards de Vidro Profundo */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(18, 21, 34, 0.68) 0%, rgba(8, 10, 18, 0.78) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        0 20px 50px -15px rgba(0, 0, 0, 0.85);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(154, 184, 255, 0.38);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.26),
+        0 25px 60px -12px rgba(79, 142, 247, 0.22);
+    }
+
+    /* Botão Principal "Solicitar Projeto" */
+    .btn-vort-primary {
+      background: linear-gradient(90deg, #7f5af0 0%, #528bff 48%, #dce6ff 100%);
+      color: #06070d;
+      box-shadow:
+        0 10px 35px -6px rgba(103, 114, 255, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.75);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-vort-primary:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 16px 45px -4px rgba(114, 142, 255, 0.75),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      filter: brightness(1.05);
+    }
+
+    /* Tipografia da Marca e Capa */
+    .logo-studio {
+      font-family: 'Alex Brush', 'Pinyon Script', cursive;
+      background: linear-gradient(120deg, #7b61ff 0%, #63a4ff 60%, #c8d8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(115, 110, 255, 0.45));
+    }
+
+    .hero-move {
+      font-family: 'Great Vibes', 'Pinyon Script', cursive;
+      background: linear-gradient(115deg, rgba(94, 120, 174, 0.96) 0%, rgba(138, 168, 226, 0.9) 52%, rgba(196, 216, 255, 0.84) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 35px rgba(25, 45, 95, 0.45);
+      mix-blend-mode: screen;
+    }
+
+    .hero-ideias {
+      color: #dce4ff;
+      letter-spacing: -0.045em;
+      text-shadow: 0 14px 45px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Canvas Fixo do Plasma 3D que acompanha, deforma e diminui no scroll */
+    #plasma-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Quadrinhos de seleção múltipla nos briefings */
+    .vort-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 0.9rem;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      user-select: none;
+    }
+
+    .vort-checkbox-label:hover {
+      background: rgba(124, 93, 250, 0.12);
+      border-color: rgba(154, 184, 255, 0.35);
+    }
+
+    .vort-checkbox-label input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      min-width: 1.15rem;
+      border-radius: 0.35rem;
+      border: 1.5px solid rgba(180, 205, 255, 0.45);
+      background: rgba(5, 7, 15, 0.7);
+      display: grid;
+      place-content: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .vort-checkbox-label input[type="checkbox"]::before {
+      content: "";
+      width: 0.62rem;
+      height: 0.62rem;
+      transform: scale(0);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 1em 1em #05070f;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    .vort-checkbox-label input[type="checkbox"]:checked {
+      background: linear-gradient(135deg, #7f5af0 0%, #63a4ff 100%);
+      border-color: #dce6ff;
+    }
+
+    .vort-checkbox-label input[type="checkbox"]:checked::before {
+      transform: scale(1);
+    }
+
+    .vort-checkbox-label:has(input:checked) {
+      background: linear-gradient(135deg, rgba(127, 90, 240, 0.2) 0%, rgba(82, 139, 255, 0.14) 100%);
+      border-color: rgba(165, 195, 255, 0.55);
+      color: #ffffff;
+    }
+
+    /* Animação suave de entrada */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-100 { animation-delay: 0.08s; }
+    .delay-200 { animation-delay: 0.16s; }
+  </style>
 </head>
-<body>
-  <!-- Fundo de Gradientes Animados -->
-  <div class="gradient-bg">
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-      <defs>
-        <filter id="goo">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="40" result="blur" />
-          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
-          <feBlend in="SourceGraphic" in2="goo" />
-        </filter>
-      </defs>
-    </svg>
-    <div class="gradients-container">
-      <div class="g1"></div>
-      <div class="g2"></div>
-      <div class="g3"></div>
-      <div class="g4"></div>
-    </div>
-    <div class="interactive"></div>
+<body class="antialiased selection:bg-indigo-500/40 selection:text-white">
+
+  <!-- ==================== PLASMA 3D DINÂMICO (MUDA DE LUGAR, DEFORMA E DIMINUI NO SCROLL) ==================== -->
+  <div id="plasma-stage" aria-hidden="true">
+    <canvas id="vort-sphere-canvas" class="w-full h-full block"></canvas>
   </div>
 
-  <main class="main-container">
+  <!-- ==================== HEADER / TOPO SIMPLIFICADO (APENAS INÍCIO E CONTATO) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-5 px-5 sm:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      
+      <!-- Logo VØRT Studio -->
+      <a href="#inicio" class="group flex items-baseline select-none" aria-label="VØRT Studio Início">
+        <span class="font-sans font-black text-xl sm:text-2xl tracking-tight text-slate-200 group-hover:text-white transition-colors">
+          VØRT
+        </span>
+        <span class="logo-studio text-3xl sm:text-4xl -ml-1.5 transform -rotate-3 inline-block transition-transform duration-300 group-hover:scale-105">
+          Studio
+        </span>
+      </a>
 
-        <!-- ===================================================================
-             TELA 1: HOME
-             =================================================================== -->
-        <section id="screen-home" class="screen active">
-            <!-- Hero Title Section -->
-            <section class="hero-section">
-                <h1 class="hero-title">
-                    DESIGN QUE <br>
-                    <span class="highlight">MOVE</span> IDEIAS.
-                </h1>
-                <p class="hero-subtitle">VISUAL / DESIGN / CULTURE</p>
-            </section>
+      <!-- Apenas Início e Contato no topo -->
+      <nav aria-label="Navegação Principal" class="flex items-center gap-2.5 sm:gap-3">
+        <a href="#inicio" data-nav="inicio" class="glass-pill active px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-normal text-white/95">
+          Início
+        </a>
+        <a href="#contatos" data-nav="contatos" class="glass-pill px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-normal text-white/95">
+          Contato
+        </a>
+      </nav>
+    </div>
+  </header>
 
-            <!-- Seção Projetos Destaques -->
-            <section class="card-projects-glass">
-                <div class="projects-header">
-                    <img src="assets/icon_project.png" alt="Projetos" class="projects-icon">
-                    <h2 class="projects-title">
-                        <span class="highlight">PROJETOS</span> DESTAQUES
-                    </h2>
+  <!-- ==================== HERO / CAPA (TEXTOS MAIS PRÓXIMOS + SEM ACESSO RÁPIDO) ==================== -->
+  <section id="inicio" class="relative z-10 min-h-screen w-full flex items-center pt-20 pb-14 px-5 sm:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="max-w-3xl">
+        
+        <!-- Bloco Tipográfico Compacto: "Design que" + "move" + "IDEIAS" bem próximos -->
+        <div class="select-none">
+          <p class="opacity-0 animate-fade-up font-sans font-normal text-3xl sm:text-5xl md:text-[3.4rem] text-white/95 tracking-tight leading-none -mb-3 sm:-mb-5 md:-mb-6">
+            Design que
+          </p>
+
+          <h1 class="opacity-0 animate-fade-up delay-100">
+            <span class="hero-move block text-[5.4rem] sm:text-[8.6rem] md:text-[10.5rem] lg:text-[11.8rem] leading-[0.62] -ml-1 sm:-ml-2 pr-8">
+              move
+            </span>
+            <span class="hero-ideias block font-sans font-black text-[4.1rem] sm:text-[6.8rem] md:text-[8.3rem] lg:text-[9.5rem] uppercase leading-[0.84] -mt-1 sm:-mt-2">
+              IDEIAS
+            </span>
+          </h1>
+        </div>
+
+        <!-- Botões Principais da Capa -->
+        <div class="opacity-0 animate-fade-up delay-200 mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5 sm:gap-4">
+          <button onclick="openBriefingModal('geral')" class="btn-vort-primary px-7 sm:px-9 py-3.5 sm:py-4 rounded-full font-sans font-bold text-base sm:text-lg tracking-tight cursor-pointer flex items-center gap-2.5">
+            <span>Solicitar Projeto</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+
+          <a href="#projetos" class="glass-pill px-6 py-3.5 sm:py-4 rounded-full font-sans font-semibold text-sm sm:text-base text-white/95 flex items-center gap-2">
+            <span>Explorar Projetos</span>
+            <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+          </a>
+
+          <a href="#servicos" class="glass-pill px-6 py-3.5 sm:py-4 rounded-full font-sans font-normal text-sm sm:text-base text-white/90 hover:text-white">
+            Soluções & Serviços
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO PORTFÓLIO (SEM FILTROS + MOSAICO DE ARTES + CARROSSEL) ==================== -->
+  <section id="projetos" class="relative z-10 py-24 sm:py-32 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+    
+    <div class="max-w-3xl mb-14">
+      <span class="inline-block glass-pill px-4 py-1.5 rounded-full text-xs font-normal tracking-wider uppercase text-indigo-300 mb-4">
+        Portfólio 2026
+      </span>
+      <h2 class="font-sans font-black text-4xl sm:text-5xl md:text-6xl tracking-tight text-white">
+        Trabalhos que <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-white">dão forma às ideias</span>
+      </h2>
+      <p class="font-sans font-normal text-slate-400 text-sm sm:text-base mt-3">
+        Clique em qualquer projeto para abrir a galeria em carrossel e ver os detalhes da criação.
+      </p>
+    </div>
+
+    <!-- Grid de Projetos com Layout de Imagens -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Renderizado via JS a partir do array PORTIFOLIO_PROJETOS -->
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO SERVIÇOS (BRIEFING ESPECÍFICO POR SERVIÇO -> WHATSAPP) ==================== -->
+  <section id="servicos" class="relative z-10 py-24 sm:py-32 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="inline-block glass-pill px-4 py-1.5 rounded-full text-xs font-normal tracking-wider uppercase text-sky-300 mb-4">
+        Soluções & Serviços
+      </span>
+      <h2 class="font-sans font-black text-4xl sm:text-5xl md:text-6xl tracking-tight text-white mb-4">
+        Escolha o que sua marca <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-indigo-200">precisa agora</span>
+      </h2>
+      <p class="font-sans font-normal text-base text-slate-400">
+        Cada serviço conta com um briefing personalizado. Preencha e envie direto para o nosso WhatsApp.
+      </p>
+    </div>
+
+    <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      <!-- Renderizado via JS -->
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO CONTATOS (E-MAIL, WHATSAPP & INSTAGRAM @heyvort) ==================== -->
+  <section id="contatos" class="relative z-10 py-24 sm:py-32 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+    <div class="glass-card rounded-[2rem] p-7 sm:p-12 lg:p-16 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Informações de Contato -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="inline-block glass-pill px-4 py-1.5 rounded-full text-xs font-normal tracking-wider uppercase text-indigo-300">
+            Contato Direto
+          </span>
+          <h2 class="font-sans font-black text-4xl sm:text-5xl tracking-tight text-white leading-[1.06]">
+            Vamos tirar a sua ideia do papel hoje?
+          </h2>
+          <p class="font-sans font-normal text-slate-400 text-base leading-relaxed">
+            Fale diretamente com o VØRT Studio pelo WhatsApp, Instagram ou envie um briefing completo para receber sua proposta.
+          </p>
+
+          <!-- Botões de E-mail, WhatsApp e Instagram -->
+          <div class="space-y-3 pt-2">
+            <!-- E-mail: heyvor001@gmail.com -->
+            <div class="glass-pill px-5 py-4 rounded-2xl flex items-center justify-between gap-3">
+              <a href="mailto:heyvor001@gmail.com" class="min-w-0">
+                <span class="block text-xs font-normal text-slate-400">E-mail</span>
+                <span class="font-sans font-semibold text-sm sm:text-base text-white truncate block">heyvor001@gmail.com</span>
+              </a>
+              <button type="button" onclick="copyStudioEmail()" id="copy-badge" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-indigo-200 cursor-pointer shrink-0">
+                Copiar
+              </button>
+            </div>
+
+            <!-- WhatsApp e Instagram -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://wa.me/5573999049586?text=Ol%C3%A1%20V%C3%98RT%20Studio!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer"
+                class="glass-pill px-5 py-4 rounded-2xl flex items-center justify-between text-white/95 hover:text-white">
+                <div>
+                  <span class="block text-xs font-normal text-emerald-300/90">WhatsApp</span>
+                  <span class="font-sans font-semibold text-sm sm:text-base">(73) 99904-9586</span>
                 </div>
+                <span class="text-lg">↗</span>
+              </a>
 
-                <p class="projects-description">
-                    Uma seleção de projetos que traduzem ideias em identidade visual.
-                </p>
-
-                <!-- Carrossel Infinito (Marquee) -->
-                <div class="carousel-container">
-                    <div class="marquee-row slide-right">
-                        <div class="marquee-track">
-                            <img src="assets/project_vort.png" alt="Projeto VORT" class="project-img">
-                        </div>
-                    </div>
-                    <div class="marquee-row slide-left">
-                        <div class="marquee-track">
-                            <img src="assets/project_veloute.png" alt="Projeto Velouté" class="project-img">
-                        </div>
-                    </div>
-                    <div class="marquee-row slide-right">
-                        <div class="marquee-track">
-                            <img src="assets/project_lumina.png" alt="Projeto Lumina" class="project-img">
-                        </div>
-                    </div>
+              <a href="https://instagram.com/heyvort" target="_blank" rel="noopener noreferrer"
+                class="glass-pill px-5 py-4 rounded-2xl flex items-center justify-between text-white/95 hover:text-white">
+                <div>
+                  <span class="block text-xs font-normal text-indigo-300">Instagram</span>
+                  <span class="font-sans font-semibold text-sm sm:text-base">@heyvort</span>
                 </div>
-            </section>
+                <span class="text-lg">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
 
-            <!-- Card Fluxo de Atendimento -->
-            <section class="card-glass">
-                <div class="card-header">
-                    <div class="card-title-group">
-                        <h2>FLUXO DE</h2>
-                        <h2 class="highlight">ATENDIMENTO</h2>
-                    </div>
-                    <img src="assets/logo_metalic.png" alt="VORT Logo" class="card-logo">
-                </div>
+        <!-- Card Rápido para Iniciar Briefing ou Mensagem Direta -->
+        <div class="lg:col-span-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15 space-y-5">
+            <h3 class="font-sans font-bold text-2xl text-white">Envio Rápido para WhatsApp</h3>
+            <p class="font-sans font-normal text-sm text-slate-400">
+              Prefere mandar uma mensagem rápida ou preencher o briefing guiado de um serviço?
+            </p>
 
-                <p class="card-description">
-                    Solicite o seu projeto de forma simples e organizada.
-                </p>
-
-                <div class="card-actions">
-                    <a href="#" class="btn-disabled">SOLICITAR PROJETO</a>
-                    
-                    <!-- BOTÃO CORRIGIDO AQUI -->
-                    <button type="button" class="btn-next-screen" data-target="screen-atendimento" aria-label="Ir para atendimento">
-                        <img src="assets/icon_arrow.png" alt="Avançar" class="btn-arrow">
-                    </button>
-                </div>
-            </section>
-
-            <!-- Rodapé Contatos -->
-            <footer class="footer-glass">
-                <h3 class="footer-title">CONTATOS</h3>
-                <div class="contact-list">
-                    <div class="contact-item">
-                        <a href="https://wa.me/5573999049586" target="_blank" class="contact-link">
-                            <img src="assets/icon_whatsapp.png" alt="WhatsApp" class="contact-icon">
-                            <span class="contact-label">WhatsApp</span>
-                        </a>
-                        <p class="contact-info">(73) 99904-9586</p>
-                    </div>
-                    <div class="contact-item">
-                        <a href="https://instagram.com/heyvort" target="_blank" class="contact-link">
-                            <img src="assets/icon_instagram.png" alt="Instagram" class="contact-icon">
-                            <span class="contact-label">Instagram</span>
-                        </a>
-                        <p class="contact-info">@heyvort</p>
-                    </div>
-                    <div class="contact-item">
-                        <a href="mailto:heyvort001@gmail.com" class="contact-link">
-                            <img src="assets/icon_email.png" alt="Email" class="contact-icon">
-                            <span class="contact-label">Email</span>
-                        </a>
-                        <p class="contact-info">heyvort001@gmail.com</p>
-                    </div>
-                </div>
-            </footer>
-        </section>
-
-
-        <!-- ===================================================================
-             TELA 2: ATENDIMENTO (CATEGORIAS E FORMULÁRIO)
-             =================================================================== -->
-        <section id="screen-atendimento" class="screen">
-            <!-- Topo com botão Back Home e Título -->
-            <header class="atendimento-header">
-                <button type="button" id="btn-back-home" class="btn-back" aria-label="Voltar para Home">
-                    <img src="assets/icon_back_home.png" alt="Voltar Home">
+            <form id="quick-wa-form" class="space-y-4">
+              <div>
+                <label for="quick-name" class="block text-xs font-normal text-slate-400 mb-1.5">Seu Nome ou Marca</label>
+                <input id="quick-name" type="text" required placeholder="Ex: Studio Aurora"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 text-sm" />
+              </div>
+              <div>
+                <label for="quick-msg" class="block text-xs font-normal text-slate-400 mb-1.5">O que você precisa?</label>
+                <textarea id="quick-msg" rows="3" required placeholder="Ex: Quero criar a identidade visual da minha marca e artes para redes sociais..."
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 text-sm resize-none"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="submit" class="btn-vort-primary px-7 py-3.5 rounded-full font-sans font-bold text-sm cursor-pointer">
+                  Enviar no WhatsApp ↗
                 </button>
-                <h1 class="atendimento-title">ATENDIMENTO</h1>
-            </header>
+                <button type="button" onclick="openBriefingModal('geral')" class="glass-pill px-5 py-3.5 rounded-full font-sans font-semibold text-sm text-white cursor-pointer">
+                  Abrir Briefing Completo
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
 
-            <!-- Subtítulo -->
-            <div class="atendimento-subtitle-group">
-                <h2 class="sub-title-main">O QUE VOCÊ <span class="highlight">PROCURA?</span></h2>
-                <p class="sub-title-desc">Encontre o serviço que melhor combina com o que esteja buscando.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 border-t border-white/10 py-10 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="flex items-baseline">
+      <span class="font-sans font-black text-base text-white">VØRT</span>
+      <span class="logo-studio text-2xl -ml-1">Studio</span>
+      <span class="ml-3 text-slate-500">© 2026 — Todos os direitos reservados.</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="#inicio" class="hover:text-white transition-colors">Início</a>
+      <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
+      <a href="#servicos" class="hover:text-white transition-colors">Serviços</a>
+      <a href="#contatos" class="hover:text-white transition-colors">Contato</a>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL INTERATIVO (CARROSSEL DO PORTFÓLIO & BRIEFINGS POR SERVIÇO) ==================== -->
+  <div id="vort-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div id="vort-modal-content" class="glass-card w-full max-w-3xl rounded-3xl p-5 sm:p-8 relative border border-white/20 max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal()" aria-label="Fechar janela" class="glass-pill w-10 h-10 rounded-full flex items-center justify-center text-white/85 hover:text-white absolute top-4 right-4 sm:top-6 sm:right-6 z-20 cursor-pointer">
+        ✕
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Número oficial do WhatsApp VØRT Studio (com código do Brasil 55)
+    const VORT_WHATSAPP_NUMBER = '5573999049586';
+
+    
+    const PORTIFOLIO_PROJETOS = [
+  {
+    id: 1,
+    titulo: "Velouté",
+    categoria: "Identidade Visual",
+    ano: "2026",
+    descricao: "Identidade visual elegante e minimalista criada para uma marca de doces. O projeto reúne logotipo exclusivo, paleta de cores, tipografia, etiquetas, estampa para sacola e aplicação em camisas frente e verso.",
+    imagens: [
+      "./assets/logo_veloute.png",
+      "./assets/fachada_veloute.jfif",
+      "./assets/sacola_valoute.png",
+      "./assets/camisa_veloute_1.png",
+      "./assets/camisa_veloute_2.png"
+    ]
+  },
+  {
+    id: 2,
+    titulo: "Doce Afeto",
+    categoria: "Identidade Visual",
+    ano: "2026",
+    descricao: "Identidade visual elegante e acolhedora desenvolvida para uma marca de doces. Inclui paleta de cores, tipografia, etiquetas, cartão de visita voltado ao Instagram e identidade para o perfil.",
+    imagens: [
+      "./assets/logo_doce_afeto.png",
+      "./assets/doce_afeto.png",
+      "./assets/instagram_bizcard.png"
+    ]
+  },
+  {
+    id: 3,
+    titulo: "Cardápio para Cafeteria",
+    categoria: "Design de Cardápio",
+    ano: "2026",
+    descricao: "Cardápio elegante e minimalista criado para cafeteria, pensado para oferecer leitura fluida, organização clara e uma apresentação sofisticada dos itens.",
+    imagens: [
+      "./assets/cardapio.jpeg"
+    ]
+  },
+  {
+    id: 4,
+    titulo: "Camisa Cropped Personalizada",
+    categoria: "Estampa Personalizada",
+    ano: "2026",
+    descricao: "Estampa para camisa cropped desenvolvida sob encomenda, personalizada de acordo com o gosto e as escolhas do cliente.",
+    imagens: [
+      "./assets/cropped.png"
+    ]
+  }
+];
+
+    // =========================================================================
+    // 2. SERVIÇOS & BRIEFINGS ESPECÍFICOS COMPLETOS PARA CADA SERVIÇO
+    // =========================================================================
+    const SERVICOS_DATA = [
+      {
+        id: 'identidade-visual',
+        numero: '01',
+        titulo: 'Identidade Visual & Branding',
+        descricao: 'Criação de marcas completas, memoráveis e estratégicas: logotipo, tipografia, paleta de cores, universo visual e manual de marca.',
+        tags: ['Logotipo & Símbolo', 'Paleta & Tipografia', 'Manual de Marca', 'Papelaria & Mockups']
+      },
+      {
+        id: 'social-media',
+        numero: '02',
+        titulo: 'Design para Social Media & Criativos',
+        descricao: 'Posts, carrosséis, identidades para feed, criativos para anúncios e direção visual para elevar o posicionamento do seu perfil.',
+        tags: ['Posts & Carrosséis', 'Identidade de Feed', 'Criativos para Ads', 'Templates Editáveis']
+      },
+      {
+        id: 'web-design',
+        numero: '03',
+        titulo: 'Web Design & Landing Pages',
+        descricao: 'Sites modernos, landing pages de alta conversão e interfaces interativas com estética premium e experiência fluida em qualquer tela.',
+        tags: ['Landing Pages', 'Sites Institucionais', 'UI/UX Design', 'Prototipação']
+      },
+      {
+        id: 'direcao-3d',
+        numero: '04',
+        titulo: '3D, Motion & Direção Criativa',
+        descricao: 'Visuais tridimensionais, elementos animados, key visuals de campanha e direção de arte sob medida para destacar sua marca.',
+        tags: ['Key Visuals 3D', 'Motion Graphics', 'Campanhas', 'Direção de Arte']
+      }
+    ];
+
+    // Estrutura detalhada dos briefings específicos (campos de texto + caixinhas de múltipla escolha)
+    const BRIEFINGS_CONFIG = {
+      'identidade-visual': {
+        titulo: 'Briefing — Identidade Visual & Branding',
+        subtitulo: 'Preencha os detalhes da sua marca para prepararmos uma proposta sob medida.',
+        campos: [
+          { tipo: 'text', label: 'Seu Nome', placeholder: 'Ex: Mariana Silva', required: true },
+          { tipo: 'text', label: 'Nome da Marca / Empresa', placeholder: 'Ex: Aurora Cosméticos', required: true },
+          { tipo: 'text', label: 'Instagram ou Site Atual (se houver)', placeholder: '@suamarca' },
+          { tipo: 'textarea', label: 'O que a sua empresa faz e qual o público-alvo?', placeholder: 'Conte sobre seus produtos/serviços, diferenciais e quem você deseja alcançar...', required: true },
+          {
+            tipo: 'checkbox',
+            label: 'Quais itens você precisa no projeto? (Selecione um ou mais)',
+            opcoes: [
+              'Logotipo Principal + Variações',
+              'Paleta de Cores & Tipografia',
+              'Manual de Identidade Visual (Brandbook)',
+              'Kit para Redes Sociais (Avatars, Capas, Templates)',
+              'Papelaria (Cartão de visita, Assinatura, Papel timbrado)',
+              'Design de Embalagens / Rótulos'
+            ]
+          },
+          {
+            tipo: 'checkbox',
+            label: 'Qual personalidade visual combina mais com a marca?',
+            opcoes: [
+              'Minimalista & Sofisticada',
+              'Moderna & Tecnológica',
+              'Ousada & Criativa',
+              'Elegante & Editorial',
+              'Jovem & Vibrante'
+            ]
+          },
+          { tipo: 'text', label: 'Prazo estimado e referências visuais', placeholder: 'Ex: Preciso para o próximo mês / Gosto de estética clean...' }
+        ]
+      },
+
+      'social-media': {
+        titulo: 'Briefing — Design para Social Media & Criativos',
+        subtitulo: 'Conte sobre seu perfil e objetivos para estruturarmos suas peças visuais.',
+        campos: [
+          { tipo: 'text', label: 'Seu Nome', placeholder: 'Ex: Rafael Costa', required: true },
+          { tipo: 'text', label: 'Marca / @ do Perfil', placeholder: 'Ex: @sualoja', required: true },
+          { tipo: 'textarea', label: 'Qual o nicho e o objetivo principal das artes?', placeholder: 'Ex: Aumentar autoridade, divulgar lançamento, vender produtos...', required: true },
+          {
+            tipo: 'checkbox',
+            label: 'Quais formatos de artes você deseja? (Selecione um ou mais)',
+            opcoes: [
+              'Posts Estáticos para Feed',
+              'Carrosséis Estratégicos / Conteúdo',
+              'Stories Animados ou Estáticos',
+              'Criativos para Tráfego Pago (Ads)',
+              'Reestruturação Visual do Feed (Identidade)',
+              'Pacote Mensal Recorrente'
+            ]
+          },
+          {
+            tipo: 'checkbox',
+            label: 'Você já possui identidade visual definida?',
+            opcoes: [
+              'Sim, tenho logotipo, cores e fontes',
+              'Tenho apenas o logotipo',
+              'Ainda não tenho identidade visual'
+            ]
+          },
+          { tipo: 'text', label: 'Quantidade aproximada de peças ou prazo', placeholder: 'Ex: Pacote com 12 posts / Lançamento dia 20' }
+        ]
+      },
+
+      'web-design': {
+        titulo: 'Briefing — Web Design & Landing Pages',
+        subtitulo: 'Vamos planejar uma experiência digital rápida, marcante e focada em resultados.',
+        campos: [
+          { tipo: 'text', label: 'Seu Nome', placeholder: 'Ex: Carla Mendes', required: true },
+          { tipo: 'text', label: 'Nome da Empresa / Projeto', placeholder: 'Ex: Nexa Soluções', required: true },
+          { tipo: 'textarea', label: 'Qual o objetivo principal do site ou página?', placeholder: 'Ex: Captar leads pelo WhatsApp, apresentar portfólio, vender um infoproduto...', required: true },
+          {
+            tipo: 'checkbox',
+            label: 'Tipo de projeto web (Selecione um ou mais)',
+            opcoes: [
+              'Landing Page de Alta Conversão',
+              'Site Institucional Completo',
+              'Portfólio Profissional / Estúdio',
+              'Página de Lançamento / Evento',
+              'Redesign de Site Existente'
+            ]
+          },
+          {
+            tipo: 'checkbox',
+            label: 'Recursos desejados na página',
+            opcoes: [
+              'Integração direta com WhatsApp',
+              'Animações & Efeitos Interativos / 3D',
+              'Formulário de Orçamento / Briefing',
+              'Galeria de Projetos / Carrossel',
+              'Design Responsivo (Mobile + Desktop)'
+            ]
+          },
+          { tipo: 'text', label: 'Já possui domínio, textos ou fotos prontas?', placeholder: 'Ex: Já tenho domínio e fotos, preciso de ajuda com o visual e estrutura' }
+        ]
+      },
+
+      'direcao-3d': {
+        titulo: 'Briefing — 3D, Motion & Direção Criativa',
+        subtitulo: 'Descreva a ideia visual ou campanha que vamos dar vida e movimento.',
+        campos: [
+          { tipo: 'text', label: 'Seu Nome', placeholder: 'Ex: Thiago Almeida', required: true },
+          { tipo: 'text', label: 'Marca / Projeto', placeholder: 'Ex: Pulse Audio', required: true },
+          { tipo: 'textarea', label: 'Descreva a cena, conceito ou sensação desejada', placeholder: 'Ex: Elemento abstrato fluido, visualização de produto em 3D, capa animada...', required: true },
+          {
+            tipo: 'checkbox',
+            label: 'Onde esse material será utilizado? (Selecione um ou mais)',
+            opcoes: [
+              'Site / Landing Page Interativa',
+              'Redes Sociais (Reels, Posts, Stories)',
+              'Campanha de Lançamento / Key Visual',
+              'Apresentação Comercial / Pitch',
+              'Identidade Visual em Movimento (Motion Identity)'
+            ]
+          },
+          {
+            tipo: 'checkbox',
+            label: 'Estilo visual de preferência',
+            opcoes: [
+              'Vidro / Plasma Iridescente',
+              'Metálico / Cromado Futurista',
+              'Minimalista Orgânico',
+              'Produto Realista / Studio Light'
+            ]
+          },
+          { tipo: 'text', label: 'Prazo desejado e referências', placeholder: 'Ex: Para campanha de lançamento em 15 dias' }
+        ]
+      },
+
+      'geral': {
+        titulo: 'Briefing — Solicitar Projeto',
+        subtitulo: 'Conte o que você precisa e envie direto para o WhatsApp do VØRT Studio.',
+        campos: [
+          { tipo: 'text', label: 'Seu Nome', placeholder: 'Ex: Lucas Andrade', required: true },
+          { tipo: 'text', label: 'Nome da Marca ou Empresa', placeholder: 'Ex: VØRT Partner', required: true },
+          {
+            tipo: 'checkbox',
+            label: 'Quais serviços você deseja contratar? (Selecione um ou mais)',
+            opcoes: [
+              'Identidade Visual & Branding',
+              'Design para Social Media & Posts',
+              'Web Design / Landing Page',
+              '3D, Motion & Direção de Arte',
+              'Projeto Completo (Marca + Digital)'
+            ]
+          },
+          { tipo: 'textarea', label: 'Conte sobre a sua ideia e objetivos', placeholder: 'Descreva o que você imagina para o projeto, público-alvo e diferenciais...', required: true },
+          { tipo: 'text', label: 'Prazo desejado para entrega', placeholder: 'Ex: O quanto antes / Próximo mês' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. RENDERIZAR PORTFÓLIO (LAYOUT DE IMAGENS DAS ARTES + ANO 2026)
+    // =========================================================================
+    function renderPortfolio() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = PORTIFOLIO_PROJETOS.map((proj) => {
+        const img1 = proj.imagens[0] || '';
+        const img2 = proj.imagens[1] || img1;
+        const img3 = proj.imagens[2] || img1;
+
+        return `
+          <article onclick="openCarouselModal('${proj.id}')" class="glass-card rounded-3xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <!-- Layout Editorial com Mosaico das Artes do Projeto -->
+              <div class="relative rounded-2xl overflow-hidden mb-6 border border-white/10 bg-black/40">
+                <div class="grid grid-cols-12 gap-1.5 h-60 sm:h-72">
+                  <!-- Imagem Principal à esquerda -->
+                  <div class="col-span-8 h-full overflow-hidden relative">
+                    <img src="${img1}" alt="${proj.titulo} - Capa"
+                      class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  </div>
+                  <!-- Duas artes complementares empilhadas à direita -->
+                  <div class="col-span-4 grid grid-rows-2 gap-1.5 h-full">
+                    <div class="overflow-hidden relative">
+                      <img src="${img2}" alt="${proj.titulo} - Detalhe 1"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                    </div>
+                    <div class="overflow-hidden relative">
+                      <img src="${img3}" alt="${proj.titulo} - Detalhe 2"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                      <!-- Indicador de quantidade de imagens -->
+                      <div class="absolute inset-0 bg-black/45 flex items-center justify-center backdrop-blur-[1px]">
+                        <span class="glass-pill px-3 py-1 rounded-full text-xs font-semibold text-white">
+                          +${proj.imagens.length} artes
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Badges superiores sobre o mosaico -->
+                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
+                  <span class="glass-pill px-3.5 py-1 rounded-full text-xs font-normal text-white">
+                    ${proj.tipo}
+                  </span>
+                  <span class="glass-pill px-3 py-1 rounded-full text-xs font-semibold text-indigo-200">
+                    ${proj.ano}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Título e Descrição abaixo das imagens -->
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <h3 class="font-sans font-bold text-2xl sm:text-[1.65rem] text-white group-hover:text-indigo-200 transition-colors leading-tight">
+                  ${proj.titulo}
+                </h3>
+                <span class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                  ↗
+                </span>
+              </div>
+
+              <p class="font-sans font-normal text-sm text-slate-400 leading-relaxed line-clamp-2">
+                ${proj.descricao}
+              </p>
             </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-            <!-- Categorias Accordion -->
-            <div class="categories-list">
+    // =========================================================================
+    // 4. MODAL CARROSSEL INTERATIVO DO PORTFÓLIO
+    // =========================================================================
+    let currentCarouselProject = null;
+    let currentSlideIndex = 0;
 
-                <!-- 1. IDENTIDADE VISUAL -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-info">
-                            <h3 class="category-title">IDENTIDADE VISUAL</h3>
-                            <p class="category-desc">Crie a marca perfeita e marcante para o seu negócio.</p>
-                        </div>
-                        <button type="button" class="btn-toggle-category" aria-label="Expandir Categoria">
-                            <img src="assets/btn_more_services.png" alt="Abrir" class="toggle-icon">
-                        </button>
-                    </div>
-                    <div class="category-content">
-                        <div class="services-list">
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Logo%20%28Identidade%20Visual%29." target="_blank" class="service-item">Logo</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20S%C3%ADmbolo%20%2F%20%C3%8Dcone." target="_blank" class="service-item">Símbolo / Ícone</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Paleta%20de%20cores." target="_blank" class="service-item">Paleta de cores</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Tipografia." target="_blank" class="service-item">Tipografia</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20completo%20de%20Identidade%20Visual." target="_blank" class="service-item">Identidade Visual</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Aplica%C3%A7%C3%B5es%20de%20Marca." target="_blank" class="service-item">Aplicações</a>
-                        </div>
-                    </div>
-                </div>
+    function openCarouselModal(projectId) {
+      const proj = PORTIFOLIO_PROJETOS.find(p => p.id === projectId);
+      if (!proj) return;
 
-                <!-- 2. MÍDIA SOCIAL -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-info">
-                            <h3 class="category-title">MÍDIA SOCIAL</h3>
-                            <p class="category-desc">Visual estratégico para dar destaque à sua rede social.</p>
-                        </div>
-                        <button type="button" class="btn-toggle-category" aria-label="Expandir Categoria">
-                            <img src="assets/btn_more_services.png" alt="Abrir" class="toggle-icon">
-                        </button>
-                    </div>
-                    <div class="category-content">
-                        <div class="services-list">
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Post%20Social%20Media." target="_blank" class="service-item">Post</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Story." target="_blank" class="service-item">Story</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Carrossel." target="_blank" class="service-item">Carrossel</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Capas%20de%20Destaques." target="_blank" class="service-item">Destaques</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Kit%20de%20Redes%20Sociais." target="_blank" class="service-item">Kit de redes sociais</a>
-                        </div>
-                    </div>
-                </div>
+      currentCarouselProject = proj;
+      currentSlideIndex = 0;
 
-                <!-- 3. MATERIAIS IMPRESSOS -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-info">
-                            <h3 class="category-title">MATERIAIS IMPRESSOS</h3>
-                            <p class="category-desc">Papelaria e materiais para apresentação de alto impacto.</p>
-                        </div>
-                        <button type="button" class="btn-toggle-category" aria-label="Expandir Categoria">
-                            <img src="assets/btn_more_services.png" alt="Abrir" class="toggle-icon">
-                        </button>
-                    </div>
-                    <div class="category-content">
-                        <div class="services-list">
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Cart%C3%A3o%20de%20visita." target="_blank" class="service-item">Cartão de visita</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Folder%20%2F%20Flyer." target="_blank" class="service-item">Folder / Flyer</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Cartaz%20%2F%20Banner." target="_blank" class="service-item">Cartaz / Banner</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Outdoor." target="_blank" class="service-item">Outdoor</a>
-                        </div>
-                    </div>
-                </div>
+      const modal = document.getElementById('vort-modal');
+      const body = document.getElementById('modal-body');
 
-                <!-- 4. EMBALAGENS E ETIQUETAS -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-info">
-                            <h3 class="category-title">EMBALAGENS E ETIQUETAS</h3>
-                            <p class="category-desc">Design de embalagens para encantar e valorizar seu produto.</p>
-                        </div>
-                        <button type="button" class="btn-toggle-category" aria-label="Expandir Categoria">
-                            <img src="assets/btn_more_services.png" alt="Abrir" class="toggle-icon">
-                        </button>
-                    </div>
-                    <div class="category-content">
-                        <div class="services-list">
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Etiqueta." target="_blank" class="service-item">Etiqueta</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Embalagem." target="_blank" class="service-item">Embalagem</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Sacola%20%2F%20Caixa." target="_blank" class="service-item">Sacola / Caixa</a>
-                        </div>
-                    </div>
-                </div>
+      body.innerHTML = `
+        <div class="space-y-5 pt-2">
+          <!-- Área do Carrossel de Imagens -->
+          <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black/60 aspect-[16/10] flex items-center justify-center">
+            <img id="carousel-main-img" src="${proj.imagens[0]}" alt="${proj.titulo}"
+              class="w-full h-full object-cover transition-opacity duration-300" />
 
-                <!-- 5. CONVITES -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-info">
-                            <h3 class="category-title">CONVITES</h3>
-                            <p class="category-desc">Design exclusivo e elegante para momentos especiais.</p>
-                        </div>
-                        <button type="button" class="btn-toggle-category" aria-label="Expandir Categoria">
-                            <img src="assets/btn_more_services.png" alt="Abrir" class="toggle-icon">
-                        </button>
-                    </div>
-                    <div class="category-content">
-                        <div class="services-list">
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Convite%20Digital." target="_blank" class="service-item">Convite digital</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Convite%20para%20Impress%C3%A3o." target="_blank" class="service-item">Convite para impressão</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Kit%20de%20Convites." target="_blank" class="service-item">Kit de convite</a>
-                        </div>
-                    </div>
-                </div>
+            <!-- Botão Anterior -->
+            <button type="button" onclick="changeCarouselSlide(-1)" aria-label="Imagem anterior"
+              class="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 cursor-pointer">
+              ←
+            </button>
 
-                <!-- 6. CARDÁPIOS -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-info">
-                            <h3 class="category-title">CARDÁPIOS</h3>
-                            <p class="category-desc">Design profissional para apresentação do seu menu.</p>
-                        </div>
-                        <button type="button" class="btn-toggle-category" aria-label="Expandir Categoria">
-                            <img src="assets/btn_more_services.png" alt="Abrir" class="toggle-icon">
-                        </button>
-                    </div>
-                    <div class="category-content">
-                        <div class="services-list">
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Card%C3%A1pio%20Digital." target="_blank" class="service-item">Cardápio digital</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Card%C3%A1pio%20para%20Impress%C3%A3o." target="_blank" class="service-item">Cardápio para impressão</a>
-                            <a href="https://wa.me/5573999049586?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Tabela%20de%20Pre%C3%A7os." target="_blank" class="service-item">Tabela de preços</a>
-                        </div>
-                    </div>
-                </div>
+            <!-- Botão Próximo -->
+            <button type="button" onclick="changeCarouselSlide(1)" aria-label="Próxima imagem"
+              class="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 cursor-pointer">
+              →
+            </button>
 
+            <!-- Contador de Slides -->
+            <div class="glass-pill px-3.5 py-1 rounded-full text-xs font-semibold text-white absolute bottom-3.5 right-3.5">
+              <span id="carousel-counter">1 / ${proj.imagens.length}</span>
             </div>
+          </div>
 
-            <!-- Seção "Não Encontrou o Que Precisa?" & Formulário -->
-            <section class="custom-request-section">
-                <div class="custom-request-header">
-                    <h2 class="custom-title">NÃO ENCONTROU O QUE <span class="highlight">PRECISA?</span></h2>
-                    <p class="custom-bold">Nem todo projeto cabe em uma categoria.</p>
-                    <p class="custom-desc">Conte o que você está pensando e vamos encontrar a melhor solução para o seu projeto.</p>
-                </div>
+          <!-- Miniaturas para navegar clicando -->
+          <div class="flex items-center gap-2.5 overflow-x-auto pb-1">
+            ${proj.imagens.map((imgSrc, idx) => `
+              <button type="button" onclick="goToCarouselSlide(${idx})" id="thumb-${idx}"
+                class="carousel-thumb relative w-20 h-14 rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-indigo-400 opacity-100' : 'border-transparent opacity-55 hover:opacity-90'} transition-all shrink-0 cursor-pointer">
+                <img src="${imgSrc}" alt="Miniatura ${idx + 1}" class="w-full h-full object-cover" />
+              </button>
+            `).join('')}
+          </div>
 
-                <!-- Formulário -->
-                <form id="contact-form" class="atendimento-form">
-                    <div class="form-group">
-                        <label for="form-nome" class="form-label">Nome</label>
-                        <input type="text" id="form-nome" class="form-input" required placeholder="Seu nome completo">
-                    </div>
+          <!-- Título, Tipo/Ano e Descrição embaixo das imagens -->
+          <div class="pt-2 border-t border-white/10 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="glass-pill px-3.5 py-1 rounded-full text-xs font-normal text-indigo-300">${proj.tipo}</span>
+              <span class="glass-pill px-3 py-1 rounded-full text-xs font-semibold text-white/85">${proj.ano}</span>
+            </div>
+            <h3 class="font-sans font-black text-2xl sm:text-3xl text-white">
+              ${proj.titulo}
+            </h3>
+            <p class="font-sans font-normal text-sm sm:text-base text-slate-300 leading-relaxed">
+              ${proj.descricao}
+            </p>
+          </div>
 
-                    <div class="form-group">
-                        <label for="form-email" class="form-label">E-mail</label>
-                        <input type="email" id="form-email" class="form-input" required placeholder="seuemail@exemplo.com">
-                    </div>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="openBriefingModal('geral')" class="btn-vort-primary px-6 py-3 rounded-full font-sans font-bold text-sm cursor-pointer">
+              Solicitar um projeto parecido ↗
+            </button>
+            <button type="button" onclick="closeModal()" class="glass-pill px-5 py-3 rounded-full font-sans font-normal text-sm text-white/85 cursor-pointer">
+              Fechar
+            </button>
+          </div>
+        </div>
+      `;
 
-                    <div class="form-group">
-                        <label for="form-whatsapp" class="form-label">Whatsapp</label>
-                        <input type="tel" id="form-whatsapp" class="form-input" required placeholder="(00) 00000-0000">
-                    </div>
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-                    <div class="form-group">
-                        <label for="form-descricao" class="form-label">O que você precisa?</label>
-                        <textarea id="form-descricao" class="form-textarea" required placeholder="Descreva sua ideia ou projeto..."></textarea>
-                    </div>
+    function changeCarouselSlide(step) {
+      if (!currentCarouselProject) return;
+      const total = currentCarouselProject.imagens.length;
+      currentSlideIndex = (currentSlideIndex + step + total) % total;
+      updateCarouselUI();
+    }
 
-                    <div class="form-group">
-                        <label for="form-prazo" class="form-label">Prazo desejado</label>
-                        <input type="text" id="form-prazo" class="form-input" placeholder="Ex: 15 dias, urgente, etc.">
-                    </div>
+    function goToCarouselSlide(index) {
+      if (!currentCarouselProject) return;
+      currentSlideIndex = index;
+      updateCarouselUI();
+    }
 
-                    <button type="submit" class="btn-submit">
-                        ENVIAR SOLICITAÇÃO
-                    </button>
-                </form>
-            </section>
-        </section>
+    function updateCarouselUI() {
+      const imgEl = document.getElementById('carousel-main-img');
+      const counterEl = document.getElementById('carousel-counter');
+      if (!imgEl || !currentCarouselProject) return;
 
-    </main>
+      imgEl.src = currentCarouselProject.imagens[currentSlideIndex];
+      counterEl.textContent = `${currentSlideIndex + 1} / ${currentCarouselProject.imagens.length}`;
 
-    <!-- Script de Interatividade -->
-    <script src="js/main.js" defer></script>
+      document.querySelectorAll('.carousel-thumb').forEach((thumb, idx) => {
+        if (idx === currentSlideIndex) {
+          thumb.classList.add('border-indigo-400', 'opacity-100');
+          thumb.classList.remove('border-transparent', 'opacity-55');
+        } else {
+          thumb.classList.remove('border-indigo-400', 'opacity-100');
+          thumb.classList.add('border-transparent', 'opacity-55');
+        }
+      });
+    }
+
+    // Navegação do carrossel pelo teclado (Setas Esquerda/Direita e ESC)
+    window.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('vort-modal');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight' && currentCarouselProject) changeCarouselSlide(1);
+      if (e.key === 'ArrowLeft' && currentCarouselProject) changeCarouselSlide(-1);
+    });
+
+    // =========================================================================
+    // 5. RENDERIZAR SERVIÇOS & ABRIR BRIEFING ESPECÍFICO -> WHATSAPP
+    // =========================================================================
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = SERVICOS_DATA.map(srv => `
+        <div class="glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="glass-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-widest text-indigo-300">
+                ${srv.numero}
+              </span>
+              <button type="button" onclick="openBriefingModal('${srv.id}')" class="btn-vort-primary px-5 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
+                Solicitar ↗
+              </button>
+            </div>
+            <h3 class="font-sans font-bold text-2xl sm:text-3xl text-white mb-3 group-hover:text-sky-200 transition-colors">
+              ${srv.titulo}
+            </h3>
+            <p class="font-sans font-normal text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+              ${srv.descricao}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${srv.tags.map(t => `
+              <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-normal text-slate-200">
+                ${t}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openBriefingModal(serviceId = 'geral') {
+      currentCarouselProject = null;
+      const config = BRIEFINGS_CONFIG[serviceId] || BRIEFINGS_CONFIG['geral'];
+      const modal = document.getElementById('vort-modal');
+      const body = document.getElementById('modal-body');
+
+      const camposHTML = config.campos.map((campo, idx) => {
+        if (campo.tipo === 'text') {
+          return `
+            <div class="briefing-field" data-question="${campo.label}" data-type="text">
+              <label class="block text-xs font-semibold text-slate-200 mb-1.5">
+                ${campo.label} ${campo.required ? '<span class="text-indigo-400">*</span>' : ''}
+              </label>
+              <input type="text" ${campo.required ? 'required' : ''} placeholder="${campo.placeholder || ''}"
+                class="w-full px-4 py-3 rounded-2xl bg-white/[0.045] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 text-sm" />
+            </div>
+          `;
+        }
+
+        if (campo.tipo === 'textarea') {
+          return `
+            <div class="briefing-field" data-question="${campo.label}" data-type="textarea">
+              <label class="block text-xs font-semibold text-slate-200 mb-1.5">
+                ${campo.label} ${campo.required ? '<span class="text-indigo-400">*</span>' : ''}
+              </label>
+              <textarea rows="3" ${campo.required ? 'required' : ''} placeholder="${campo.placeholder || ''}"
+                class="w-full px-4 py-3 rounded-2xl bg-white/[0.045] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 text-sm resize-none"></textarea>
+            </div>
+          `;
+        }
+
+        if (campo.tipo === 'checkbox') {
+          return `
+            <div class="briefing-field" data-question="${campo.label}" data-type="checkbox">
+              <span class="block text-xs font-semibold text-slate-200 mb-2">
+                ${campo.label}
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${campo.opcoes.map(opcao => `
+                  <label class="vort-checkbox-label text-xs sm:text-sm text-slate-200">
+                    <input type="checkbox" value="${opcao}" />
+                    <span>${opcao}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        return '';
+      }).join('');
+
+      body.innerHTML = `
+        <div class="pr-8">
+          <span class="glass-pill px-3.5 py-1 rounded-full text-xs font-normal text-indigo-300 inline-block mb-3">
+            Briefing Guiado • Envio direto no WhatsApp
+          </span>
+          <h3 class="font-sans font-black text-2xl sm:text-3xl text-white mb-1.5">
+            ${config.titulo}
+          </h3>
+          <p class="font-sans font-normal text-xs sm:text-sm text-slate-400 mb-6">
+            ${config.subtitulo}
+          </p>
+        </div>
+
+        <form id="dynamic-briefing-form" class="space-y-4">
+          ${camposHTML}
+
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <button type="submit" class="btn-vort-primary px-7 py-3.5 rounded-full font-sans font-bold text-sm cursor-pointer flex items-center gap-2">
+              <span>Enviar Respostas no WhatsApp</span>
+              <span>↗</span>
+            </button>
+            <button type="button" onclick="closeModal()" class="glass-pill px-5 py-3.5 rounded-full font-sans font-normal text-sm text-white/80 cursor-pointer">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Submissão: monta todas as perguntas + respostas e abre o WhatsApp
+      document.getElementById('dynamic-briefing-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const blocos = document.querySelectorAll('#dynamic-briefing-form .briefing-field');
+        let linhasMensagem = [];
+        linhasMensagem.push(`*${config.titulo}*`);
+        linhasMensagem.push(`_Enviado pelo site VØRT Studio_`);
+        linhasMensagem.push('');
+
+        blocos.forEach(bloco => {
+          const pergunta = bloco.dataset.question;
+          const tipo = bloco.dataset.type;
+
+          if (tipo === 'text' || tipo === 'textarea') {
+            const input = bloco.querySelector('input, textarea');
+            const valor = input ? input.value.trim() : '';
+            linhasMensagem.push(`*${pergunta}:*`);
+            linhasMensagem.push(valor ? valor : 'Não informado');
+            linhasMensagem.push('');
+          } else if (tipo === 'checkbox') {
+            const marcados = Array.from(bloco.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+            linhasMensagem.push(`*${pergunta}:*`);
+            if (marcados.length > 0) {
+              marcados.forEach(item => linhasMensagem.push(`▪ ${item}`));
+            } else {
+              linhasMensagem.push('Nenhuma opção selecionada');
+            }
+            linhasMensagem.push('');
+          }
+        });
+
+        const textoFinal = linhasMensagem.join('\n');
+        const urlWhatsApp = `https://wa.me/${VORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(textoFinal)}`;
+        window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+        closeModal();
+      });
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('vort-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentCarouselProject = null;
+    }
+
+    document.getElementById('vort-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'vort-modal') closeModal();
+    });
+
+    // Formulário rápido de contato -> WhatsApp
+    document.getElementById('quick-wa-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('quick-name').value.trim();
+      const msg = document.getElementById('quick-msg').value.trim();
+      const texto = `*Novo Contato — VØRT Studio*\n\n*Nome / Marca:* ${nome}\n*Mensagem:* ${msg}`;
+      window.open(`https://wa.me/${VORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+      e.target.reset();
+    });
+
+    // Copiar e-mail heyvor001@gmail.com
+    function copyStudioEmail() {
+      const email = 'heyvor001@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const badge = document.getElementById('copy-badge');
+      badge.textContent = 'Copiado!';
+      setTimeout(() => { badge.textContent = 'Copiar'; }, 2200);
+    }
+
+    // Navbar ativa no scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 30) {
+        navbar.classList.add('bg-black/60', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-3.5');
+        navbar.classList.remove('py-5');
+      } else {
+        navbar.classList.remove('bg-black/60', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-5');
+        navbar.classList.add('py-5');
+      }
+
+      const contatosEl = document.getElementById('contatos');
+      const inContatos = contatosEl && window.scrollY >= contatosEl.offsetTop - 320;
+      document.querySelector('[data-nav="inicio"]').classList.toggle('active', !inContatos);
+      document.querySelector('[data-nav="contatos"]').classList.toggle('active', inContatos);
+    });
+
+    // =========================================================================
+    // 6. PLASMA 3D DINÂMICO (MUDA DE LUGAR, SE DEFORMA E DIMINUI AO ROLAR)
+    // =========================================================================
+    function initDynamicPlasma3D() {
+      const canvas = document.getElementById('vort-sphere-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 4.2;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const geometry = new THREE.IcosahedronGeometry(1.38, 96);
+
+      const uniforms = {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uScrollMorph: { value: 0.0 }
+      };
+
+      const vertexShader = /* glsl */`
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uScrollMorph;
+
+        varying vec3 vNormal;
+        varying vec3 vWorldPosition;
+        varying vec3 vLocalPos;
+        varying float vDisplacement;
+
+        vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
+        vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
+
+        float snoise(vec3 v){
+          const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+          const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+          vec3 i  = floor(v + dot(v, C.yyy));
+          vec3 x0 = v - i + dot(i, C.xxx);
+          vec3 g = step(x0.yzx, x0.xyz);
+          vec3 l = 1.0 - g;
+          vec3 i1 = min(g.xyz, l.zxy);
+          vec3 i2 = max(g.xyz, l.zxy);
+          vec3 x1 = x0 - i1 + 1.0 * C.xxx;
+          vec3 x2 = x0 - i2 + 2.0 * C.xxx;
+          vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+          i = mod(i, 289.0);
+          vec4 p = permute(permute(permute(
+                     i.z + vec4(0.0, i1.z, i2.z, 1.0))
+                   + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+                   + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+          float n_ = 1.0/7.0;
+          vec3 ns = n_ * D.wyz - D.xzx;
+          vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+          vec4 x_ = floor(j * ns.z);
+          vec4 y_ = floor(j - 7.0 * x_);
+          vec4 x = x_ *ns.x + ns.yyyy;
+          vec4 y = y_ *ns.x + ns.yyyy;
+          vec4 h = 1.0 - abs(x) - abs(y);
+          vec4 b0 = vec4(x.xy, y.xy);
+          vec4 b1 = vec4(x.zw, y.zw);
+          vec4 s0 = floor(b0)*2.0 + 1.0;
+          vec4 s1 = floor(b1)*2.0 + 1.0;
+          vec4 sh = -step(h, vec4(0.0));
+          vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
+          vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+          vec3 p0 = vec3(a0.xy,h.x);
+          vec3 p1 = vec3(a0.zw,h.y);
+          vec3 p2 = vec3(a1.xy,h.z);
+          vec3 p3 = vec3(a1.zw,h.w);
+          vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
+          p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+          vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+          m = m * m;
+          return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+        }
+
+        float getDisplacement(vec3 p) {
+          float t = uTime * 0.45;
+          // Frequência e amplitude aumentam suavemente com uScrollMorph, deformando o plasma ao rolar
+          float freq = 1.45 + uScrollMorph * 1.15;
+          float amp  = 0.16 + uScrollMorph * 0.18;
+
+          float wave1 = snoise(p * freq + vec3(t, -t * 0.7, t * 0.5));
+          float wave2 = snoise(p * (freq * 1.9) - vec3(t * 0.85, t * 1.1, -t * 0.4)) * (0.42 + uScrollMorph * 0.25);
+          float twist = sin(p.y * (4.5 + uScrollMorph * 3.0) + wave1 * 3.8 + t * 2.1) * (0.05 + uScrollMorph * 0.05);
+
+          return wave1 * amp + wave2 * 0.11 + twist;
+        }
+
+        void main() {
+          vLocalPos = position;
+          float disp = getDisplacement(position);
+          vDisplacement = disp;
+
+          float eps = 0.015;
+          vec3 p0 = position + normal * disp;
+          vec3 tangent = normalize(cross(normal, abs(normal.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+          vec3 bitangent = cross(normal, tangent);
+          vec3 p1 = (position + tangent * eps) + normal * getDisplacement(position + tangent * eps);
+          vec3 p2 = (position + bitangent * eps) + normal * getDisplacement(position + bitangent * eps);
+          vec3 computedNormal = normalize(cross(p1 - p0, p2 - p0));
+
+          vNormal = normalize(normalMatrix * computedNormal);
+          vec4 worldPos = modelMatrix * vec4(p0, 1.0);
+          vWorldPosition = worldPos.xyz;
+          gl_Position = projectionMatrix * viewMatrix * worldPos;
+        }
+      `;
+
+      const fragmentShader = /* glsl */`
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uScrollMorph;
+        varying vec3 vNormal;
+        varying vec3 vWorldPosition;
+        varying vec3 vLocalPos;
+        varying float vDisplacement;
+
+        void main() {
+          vec3 viewDir = normalize(cameraPosition - vWorldPosition);
+          vec3 N = normalize(vNormal);
+
+          float ndotv = clamp(dot(N, viewDir), 0.0, 1.0);
+          float fresnel = pow(1.0 - ndotv, 2.6);
+          float rimSharp = pow(1.0 - ndotv, 4.8);
+
+          float t = uTime * 0.55;
+          vec3 p = vLocalPos * (2.1 + uScrollMorph * 0.6) + N * 0.85;
+          float ribbon1 = sin(p.x * 2.4 + sin(p.y * 2.8 + t) * 1.8 + t);
+          float ribbon2 = cos(p.y * 3.1 - sin(p.z * 2.5 - t * 0.8) * 1.9 + vDisplacement * 14.0);
+          float caustic = smoothstep(0.15, 0.95, ribbon1 * 0.5 + ribbon2 * 0.5 + 0.35);
+
+          vec3 deepVoid    = vec3(0.03, 0.04, 0.11);
+          vec3 electricBlu = vec3(0.16, 0.48, 0.98);
+          vec3 neonViolet  = vec3(0.58, 0.24, 0.96);
+          vec3 cyanGlow    = vec3(0.28, 0.86, 0.96);
+          vec3 pearlSilver = vec3(0.88, 0.93, 1.00);
+
+          vec3 internalColor = mix(deepVoid, electricBlu, smoothstep(-0.6, 0.6, ribbon1));
+          internalColor = mix(internalColor, neonViolet, smoothstep(-0.4, 0.8, ribbon2) * 0.84);
+          internalColor += cyanGlow * caustic * 0.48;
+
+          vec3 lightDir1 = normalize(vec3(-0.6 + uMouse.x * 0.4, 0.85 + uMouse.y * 0.3, 0.9));
+          vec3 halfVec1 = normalize(lightDir1 + viewDir);
+          float spec1 = pow(max(dot(N, halfVec1), 0.0), 42.0);
+
+          vec3 lightDir2 = normalize(vec3(0.75, -0.55, 0.6));
+          vec3 halfVec2 = normalize(lightDir2 + viewDir);
+          float spec2 = pow(max(dot(N, halfVec2), 0.0), 24.0);
+
+          vec3 color = internalColor * (0.75 + 0.55 * ndotv);
+          color += mix(electricBlu, neonViolet, 0.5 + 0.5 * sin(t + vLocalPos.x * 2.0 + uScrollMorph * 2.0)) * fresnel * 1.15;
+          color += pearlSilver * rimSharp * 0.95;
+          color += pearlSilver * spec1 * 0.9;
+          color += cyanGlow * spec2 * 0.45;
+
+          // Suaviza levemente a opacidade ao descer a página para nunca atrapalhar a leitura
+          float scrollFade = mix(0.96, 0.58, uScrollMorph);
+          float alpha = clamp((0.68 + fresnel * 0.32 + caustic * 0.18) * scrollFade, 0.0, 0.98);
+          alpha *= smoothstep(0.0, 0.16, ndotv + 0.08);
+
+          gl_FragColor = vec4(color, alpha);
+        }
+      `;
+
+      const material = new THREE.ShaderMaterial({
+        vertexShader,
+        fragmentShader,
+        uniforms,
+        transparent: true,
+        depthWrite: false
+      });
+
+      const plasmaMesh = new THREE.Mesh(geometry, material);
+      scene.add(plasmaMesh);
+
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let scrollProgress = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        targetMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      function updateScrollTarget() {
+        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        scrollProgress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      }
+      window.addEventListener('scroll', updateScrollTarget, { passive: true });
+      updateScrollTarget();
+
+      function onResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+      window.addEventListener('resize', onResize);
+
+      const clock = new THREE.Clock();
+      let smoothScroll = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+        uniforms.uTime.value = elapsed;
+
+        // Interpolação suave do scroll e do mouse
+        smoothScroll += (scrollProgress - smoothScroll) * 0.065;
+        uniforms.uScrollMorph.value = smoothScroll;
+        uniforms.uMouse.value.x += (targetMouseX - uniforms.uMouse.value.x) * 0.06;
+        uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.06;
+
+        const isMobile = window.innerWidth < 768;
+
+        // 1. TAMANHO: Começa grande na capa (1.12) e vai diminuindo ao deslizar (até 0.42)
+        const baseScale = isMobile ? 0.88 : 1.15;
+        const endScale = isMobile ? 0.36 : 0.45;
+        const currentScale = baseScale + (endScale - baseScale) * smoothScroll;
+        plasmaMesh.scale.setScalar(currentScale);
+
+        // 2. POSIÇÃO: Começa ao lado do título na capa -> desliza suavemente pela tela
+        const startX = isMobile ? 0.45 : 1.18;
+        const waveX = Math.sin(smoothScroll * Math.PI * 1.65) * (isMobile ? -0.75 : -1.85);
+        const targetX = startX + waveX;
+
+        const startY = isMobile ? 0.12 : 0.04;
+        const targetY = startY - smoothScroll * 0.55 + Math.sin(elapsed * 0.85) * 0.06;
+
+        plasmaMesh.position.x = targetX;
+        plasmaMesh.position.y = targetY;
+
+        // 3. ROTAÇÃO CONTÍNUA + RESPOSTA AO MOUSE E SCROLL
+        plasmaMesh.rotation.y = elapsed * 0.24 + smoothScroll * 2.4 + uniforms.uMouse.value.x * 0.35;
+        plasmaMesh.rotation.x = Math.sin(elapsed * 0.3) * 0.18 + smoothScroll * 1.2 - uniforms.uMouse.value.y * 0.28;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+
+    window.addEventListener('load', () => {
+      renderPortfolio();
+      renderServices();
+      initDynamicPlasma3D();
+    });
+  </script>
 </body>
 </html>
